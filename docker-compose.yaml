@@ -41,6 +41,8 @@ services:
     depends_on:
       game-db:
         condition: service_healthy
+      mock-user:
+        condition: service_healthy
     
     # Configure Spring Boot and its external connections
     environment:
@@ -49,6 +51,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: game
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: true
+      USER_SERVICE_URL: http://mock-user:8080
 
   # ---------- PostgreSQL Database Banking-Service ----------
   banking-db:

@@ -1,6 +1,13 @@
 package com.nightshade.casino.model.components;
 
-public enum EGameState {
+import com.nightshade.casino.model.IGameStateModel;
+
+/**
+ * Defines the possible poker hand evaluation results.
+ * 
+ * @see IGameStateModel
+ */
+public enum EHandRank {
     ROYAL_FLUSH,
     STRAIGHT_FLUSH,
     FOUR_OF_A_KIND,
