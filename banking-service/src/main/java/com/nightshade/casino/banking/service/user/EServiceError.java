@@ -14,7 +14,7 @@ import com.nightshade.casino.banking.utilities.user.IError;
  */
 public enum EServiceError implements IError {
 
-    ;
+    VERIFICATION_FAILED(EErrorCategory.INTERNAL_ERROR, "The user could not be verified.");
     
     private final EErrorCategory code;
     private final String message;

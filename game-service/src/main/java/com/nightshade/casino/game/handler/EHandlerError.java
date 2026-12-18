@@ -14,7 +14,7 @@ import com.nightshade.casino.game.utilities.IError;
  */
 public enum EHandlerError implements IError {
 
-    ;
+    PLAYER_NOT_FOUND(EErrorCategory.NOT_FOUND, "No player exists for the specified player ID.");
     
     private final EErrorCategory code;
     private final String message;

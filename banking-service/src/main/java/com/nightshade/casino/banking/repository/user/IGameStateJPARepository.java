@@ -1,5 +1,9 @@
 package com.nightshade.casino.banking.repository.user;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.nightshade.casino.banking.model.user.GameStateModel;
+
 /**
  * Defines the intended Spring Data JPA repository contract
  * for the concrete game state entity.
@@ -17,7 +21,6 @@ package com.nightshade.casino.banking.repository.user;
  *
  * @see IGameStateRepository
  */
-public interface IGameStateJPARepository {
+public interface IGameStateJPARepository extends JpaRepository<GameStateModel, Long>{
     
-    //TODO: extend with JPA repository when concrete model implementation is created
 }

@@ -1,4 +1,4 @@
-package com.nightshade.casino.gamehandler;
+package com.nightshade.casino.game.handler;
 
 import java.util.stream.Stream;
 

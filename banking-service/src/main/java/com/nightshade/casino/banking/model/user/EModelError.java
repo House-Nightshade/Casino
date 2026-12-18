@@ -14,21 +14,24 @@ import com.nightshade.casino.banking.utilities.user.IError;
  */
 public enum EModelError implements IError {
 
-    ;
+    INVALID_PLAYER_ID(EErrorCategory.INVALID_INPUT, "The player ID must not be null and must be greater than zero."),
+    INVALID_PLAYER_CARDS(EErrorCategory.INVALID_INPUT, "The player card array must not be null or contain null elements."),
+    INVALID_PLAYER_BET(EErrorCategory.INVALID_INPUT, "The player bet must not be null, must be greater than zero, and must have at most two decimal places."),
+    INVALID_PAYOUT_MULTIPLIER(EErrorCategory.INVALID_INPUT, "The payout multiplier must not be null, must be greater than or equal to zero, and must have at most one decimal place.");
     
-    private final EErrorCategory code;
+    private final EErrorCategory category;
     private final String message;
 
-    EModelError(EErrorCategory code, String message) {
+    EModelError(EErrorCategory category, String message) {
 
-        this.code = Objects.requireNonNull(code);
+        this.category = Objects.requireNonNull(category);
         this.message = Objects.requireNonNull(message);
     }
 
     @Override
     public EErrorCategory getCategory() {
 
-        return code;
+        return category;
     }
 
     @Override

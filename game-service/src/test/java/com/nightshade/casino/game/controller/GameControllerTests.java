@@ -25,7 +25,7 @@ import com.nightshade.casino.game.controller.views.StatsView;
 import com.nightshade.casino.game.handler.IGameHandler;
 import com.nightshade.casino.game.model.IGameStateModel;
 import com.nightshade.casino.game.model.components.CardRecord;
-import com.nightshade.casino.gamemodel.components.ECardRank;
+import com.nightshade.casino.game.model.components.ECardRank;
 import com.nightshade.casino.game.model.components.ECardSuit;
 import com.nightshade.casino.game.model.components.EHandRank;
 import com.nightshade.casino.game.repository.ERepositoryError;
