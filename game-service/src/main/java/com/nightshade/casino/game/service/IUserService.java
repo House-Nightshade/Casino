@@ -1,7 +1,7 @@
-package com.nightshade.casino.service;
+package com.nightshade.casino.game.service;
 
-import com.nightshade.casino.utilities.Result;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.game.utilities.Result;
+import com.nightshade.casino.game.utilities.IError;
 
 /**
  * Defines the contract for communication with the external User service.

@@ -1,12 +1,12 @@
 
-package com.nightshade.casino.controller.views;
+package com.nightshade.casino.banking.controller.user.views;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.model.components.CardRecord;
-import com.nightshade.casino.model.components.EHandRank;
+import com.nightshade.casino.banking.model.user.IGameStateModel;
+import com.nightshade.casino.banking.model.user.components.CardRecord;
+import com.nightshade.casino.banking.model.user.components.EHandRank;
 
 /**
  * Represents a detailed view of a persisted game.

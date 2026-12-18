@@ -1,9 +1,9 @@
-package com.nightshade.casino.controller;
+package com.nightshade.casino.game.controller;
 
 import java.util.Objects;
 
-import com.nightshade.casino.utilities.EErrorCategory;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.game.utilities.EErrorCategory;
+import com.nightshade.casino.game.utilities.IError;
 
 /**
  * Defines errors related to request handling and response generation.

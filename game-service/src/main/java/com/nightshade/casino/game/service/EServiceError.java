@@ -1,9 +1,9 @@
-package com.nightshade.casino.service;
+package com.nightshade.casino.game.service;
 
 import java.util.Objects;
 
-import com.nightshade.casino.utilities.EErrorCategory;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.game.utilities.EErrorCategory;
+import com.nightshade.casino.game.utilities.IError;
 
 /**
  * Defines errors related to external service communication.

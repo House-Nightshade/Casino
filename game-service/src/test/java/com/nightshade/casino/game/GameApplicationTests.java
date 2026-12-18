@@ -1,10 +1,10 @@
-package com.nightshade.casino;
+package com.nightshade.casino.game;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CasinoApplicationTests {
+class GameApplicationTests {
 
 	@Test
 	void contextLoads() {

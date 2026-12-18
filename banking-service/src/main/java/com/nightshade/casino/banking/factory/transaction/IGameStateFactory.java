@@ -1,12 +1,12 @@
-package com.nightshade.casino.factory;
+package com.nightshade.casino.banking.factory.transaction;
 
 import java.math.BigDecimal;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.model.components.CardRecord;
-import com.nightshade.casino.model.components.EHandRank;
-import com.nightshade.casino.utilities.IError;
-import com.nightshade.casino.utilities.Result;
+import com.nightshade.casino.banking.model.transaction.IGameStateModel;
+import com.nightshade.casino.banking.model.transaction.components.CardRecord;
+import com.nightshade.casino.banking.model.transaction.components.EHandRank;
+import com.nightshade.casino.banking.utilities.transaction.IError;
+import com.nightshade.casino.banking.utilities.transaction.Result;
 
 /**
  * Defines the contract for constructing completed game state models.

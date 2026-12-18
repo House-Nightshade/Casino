@@ -1,10 +1,10 @@
-package com.nightshade.casino.engine;
+package com.nightshade.casino.game.engine;
 
 import java.math.BigDecimal;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.utilities.Result;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.game.model.IGameStateModel;
+import com.nightshade.casino.game.utilities.Result;
+import com.nightshade.casino.game.utilities.IError;
 
 /**
  * Defines the contract for executing the game mechanics of One-Hand Poker.

@@ -1,6 +1,6 @@
-package com.nightshade.casino.model.components;
+package com.nightshade.casino.banking.model.transaction.components;
 
-import com.nightshade.casino.model.IGameStateModel;
+import com.nightshade.casino.banking.model.transaction.IGameStateModel;
 import java.util.Objects;
 
 /**

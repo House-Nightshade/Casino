@@ -1,8 +1,8 @@
-package com.nightshade.casino.repository;
+package com.nightshade.casino.banking.repository.transaction;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.utilities.IError;
-import com.nightshade.casino.utilities.Result;
+import com.nightshade.casino.banking.model.transaction.IGameStateModel;
+import com.nightshade.casino.banking.utilities.transaction.IError;
+import com.nightshade.casino.banking.utilities.transaction.Result;
 
 /**
  * Defines the application-level contract for persisting and

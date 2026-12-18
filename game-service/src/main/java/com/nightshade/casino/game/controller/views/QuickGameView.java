@@ -1,10 +1,10 @@
-package com.nightshade.casino.controller.views;
+package com.nightshade.casino.game.controller.views;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.model.components.CardRecord;
+import com.nightshade.casino.game.model.IGameStateModel;
+import com.nightshade.casino.game.model.components.CardRecord;
 
 /**
  * Represents a simplified view of a persisted game.

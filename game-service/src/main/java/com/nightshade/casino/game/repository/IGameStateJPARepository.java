@@ -1,4 +1,4 @@
-package com.nightshade.casino.repository;
+package com.nightshade.casino.game.repository;
 
 /**
  * Defines the intended Spring Data JPA repository contract

@@ -1,9 +1,9 @@
-package com.nightshade.casino.engine;
+package com.nightshade.casino.game.engine;
 
 import java.util.Objects;
 
-import com.nightshade.casino.utilities.EErrorCategory;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.game.utilities.EErrorCategory;
+import com.nightshade.casino.game.utilities.IError;
 
 /**
  * Defines errors related to game simulation.

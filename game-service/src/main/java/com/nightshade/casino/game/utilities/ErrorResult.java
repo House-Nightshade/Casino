@@ -1,4 +1,4 @@
-package com.nightshade.casino.utilities;
+package com.nightshade.casino.game.utilities;
 
 import java.util.Objects;
 
