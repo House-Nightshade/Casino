@@ -2,37 +2,86 @@
 
 package com.nightshade.casino.banking.repository.user;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.dao.DataAccessException;
+
+import com.nightshade.casino.banking.model.user.GameStateModel;
 import com.nightshade.casino.banking.model.user.IGameStateModel;
 import com.nightshade.casino.banking.utilities.user.IError;
 import com.nightshade.casino.banking.utilities.user.Result;
 
 public class GameStateRepository implements IGameStateRepository {
 
+    private final IGameStateJPARepository jpaRepository;
+
     public GameStateRepository(IGameStateJPARepository jpaRepository) {
 
+        this.jpaRepository = jpaRepository;
     }
 
     @Override
     public Result<IGameStateModel, IError> save(IGameStateModel model) {
 
-        throw new UnsupportedOperationException("Unimplemented method 'save'");
+        try {
+
+            return Result.success(jpaRepository.save((GameStateModel) model));
+        }
+        catch (DataAccessException exception) {
+
+            return Result.failure(ERepositoryError.PERSISTENCE_FAILED);
+        }
     }
 
     @Override
     public Result<IGameStateModel, IError> findById(Long id) {
 
-        throw new UnsupportedOperationException("Unimplemented method 'findById'");
+        try {
+
+            return jpaRepository.findById(id)
+                .map(Result::<IGameStateModel, IError>success)
+                .orElseGet(() -> Result.failure(ERepositoryError.GAME_NOT_FOUND));
+        }
+        catch (DataAccessException exception) {
+
+            return Result.failure(ERepositoryError.RETRIEVAL_FAILED);
+        }
     }
 
     @Override
     public Result<Iterable<IGameStateModel>, IError> findAll() {
 
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+        try {
+
+            return Result.success(List.copyOf(jpaRepository.findAll()));
+        }
+        catch (DataAccessException exception) {
+
+            return Result.failure(ERepositoryError.RETRIEVAL_FAILED);
+        }
     }
 
     @Override
     public Result<Iterable<IGameStateModel>, IError> findAllByPlayerId(Long playerId) {
 
-        throw new UnsupportedOperationException("Unimplemented method 'findAllByPlayerId'");
+        try {
+
+            List<IGameStateModel> games = new ArrayList<>();
+
+            for (GameStateModel game : jpaRepository.findAll()) {
+
+                if (playerId.equals(game.getPlayerId())) {
+
+                    games.add(game);
+                }
+            }
+
+            return Result.success(List.copyOf(games));
+        }
+        catch (DataAccessException exception) {
+
+            return Result.failure(ERepositoryError.RETRIEVAL_FAILED);
+        }
     }
 }

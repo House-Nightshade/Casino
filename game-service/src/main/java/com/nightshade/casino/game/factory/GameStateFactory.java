@@ -4,6 +4,7 @@ package com.nightshade.casino.game.factory;
 
 import java.math.BigDecimal;
 
+import com.nightshade.casino.game.model.GameStateModel;
 import com.nightshade.casino.game.model.IGameStateModel;
 import com.nightshade.casino.game.model.components.CardRecord;
 import com.nightshade.casino.game.utilities.IError;
@@ -19,6 +20,11 @@ public class GameStateFactory implements IGameStateFactory {
         BigDecimal payoutMultiplier
     ) {
 
-        throw new UnsupportedOperationException("Unimplemented method 'create'");
+        return GameStateModel.create(
+            playerId,
+            playerCards,
+            playerBet,
+            payoutMultiplier
+        );
     }
 }
