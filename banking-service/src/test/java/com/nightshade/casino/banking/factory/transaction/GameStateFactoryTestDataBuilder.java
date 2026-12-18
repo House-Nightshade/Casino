@@ -1,0 +1,57 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
+package com.nightshade.casino.banking.factory.transaction;
+
+import java.math.BigDecimal;
+
+import com.nightshade.casino.banking.model.transaction.components.CardRecord;
+
+import static com.nightshade.casino.banking.model.transaction.GameStateModelTestHelper.decimal;
+import static com.nightshade.casino.banking.model.transaction.GameStateModelTestHelper.hand;
+
+class GameStateFactoryTestDataBuilder {
+
+    private final Long VALID_PLAYER_ID = 1L;
+    private final Iterable<CardRecord> VALID_PLAYER_CARDS = hand("TH JH QH KH AH");
+    private final BigDecimal VALID_PLAYER_BET = decimal("10.00");
+    private final BigDecimal VALID_PAYOUT_MULTIPLIER = decimal("250");
+
+    private Long PlayerId = VALID_PLAYER_ID;
+    private Iterable<CardRecord> PlayerCards = VALID_PLAYER_CARDS;
+    private BigDecimal PlayerBet = VALID_PLAYER_BET;
+    private BigDecimal PayoutMultiplier = VALID_PAYOUT_MULTIPLIER;
+
+    GameStateFactoryTestDataBuilder withPlayerId(Long testPlayerId) {
+
+        this.PlayerId = testPlayerId;
+        return this;
+    }
+
+    GameStateFactoryTestDataBuilder withPlayerCards(Iterable<CardRecord> testPlayerCards) {
+
+        this.PlayerCards = testPlayerCards;
+        return this;
+    }
+
+    GameStateFactoryTestDataBuilder withPlayerBet(BigDecimal testPlayerBet) {
+
+        this.PlayerBet = testPlayerBet;
+        return this;
+    }
+
+    GameStateFactoryTestDataBuilder withPayoutMultiplier(BigDecimal testPayoutMultiplier) {
+
+        this.PayoutMultiplier = testPayoutMultiplier;
+        return this;
+    }
+
+    GameStateFactoryTestData build() {
+
+        return new GameStateFactoryTestData(
+            PlayerId,
+            PlayerCards,
+            PlayerBet,
+            PayoutMultiplier
+        );
+    }
+}

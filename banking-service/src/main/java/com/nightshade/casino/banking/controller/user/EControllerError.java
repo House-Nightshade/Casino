@@ -1,3 +1,5 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
 package com.nightshade.casino.banking.controller.user;
 
 import java.util.Objects;
@@ -14,7 +16,8 @@ import com.nightshade.casino.banking.utilities.user.IError;
  */
 public enum EControllerError implements IError {
 
-    ;
+    RULES_UNAVAILABLE(EErrorCategory.INTERNAL_ERROR, "The game rules could not be retrieved."),
+    CHANCES_UNAVAILABLE(EErrorCategory.INTERNAL_ERROR, "The game probabilities could not be retrieved.");
     
     private final EErrorCategory code;
     private final String message;

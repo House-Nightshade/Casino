@@ -1,7 +1,10 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
 package com.nightshade.casino.banking.model.user.components;
 
 import com.nightshade.casino.banking.model.user.IGameStateModel;
 import java.util.Objects;
+import jakarta.persistence.Embeddable;
 
 /**
  * Represents a playing card.
@@ -11,6 +14,7 @@ import java.util.Objects;
  * 
  * @see IGameStateModel
  */
+@Embeddable
 public record CardRecord(ECardSuit suit, ECardRank rank) {
 
     /**

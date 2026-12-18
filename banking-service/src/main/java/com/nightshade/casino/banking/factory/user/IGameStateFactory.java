@@ -1,10 +1,11 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
 package com.nightshade.casino.banking.factory.user;
 
 import java.math.BigDecimal;
 
 import com.nightshade.casino.banking.model.user.IGameStateModel;
 import com.nightshade.casino.banking.model.user.components.CardRecord;
-import com.nightshade.casino.banking.model.user.components.EHandRank;
 import com.nightshade.casino.banking.utilities.user.IError;
 import com.nightshade.casino.banking.utilities.user.Result;
 
@@ -35,7 +36,6 @@ public interface IGameStateFactory {
      * @param playerId the positive player ID.
      * @param playerBet the positive amount wagered.
      * @param playerCards the five distinct cards.
-     * @param handRank the evaluated hand.
      * @param payoutMultiplier the non-negative payout multiplier.
      * @return the constructed game model or an error.
      */
@@ -43,7 +43,6 @@ public interface IGameStateFactory {
             Long playerId,
             BigDecimal playerBet,
             Iterable<CardRecord> playerCards,
-            EHandRank handRank,
             BigDecimal payoutMultiplier
     );
 }

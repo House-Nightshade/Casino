@@ -1,3 +1,5 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
 package com.nightshade.casino.game.service;
 
 import java.util.Objects;
@@ -14,7 +16,7 @@ import com.nightshade.casino.game.utilities.IError;
  */
 public enum EServiceError implements IError {
 
-    ;
+    VERIFICATION_FAILED(EErrorCategory.INTERNAL_ERROR, "The user could not be verified.");
     
     private final EErrorCategory code;
     private final String message;

@@ -1,4 +1,6 @@
-package com.nightshade.casino.gamehandler;
+// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+
+package com.nightshade.casino.game.handler;
 
 import java.util.stream.Stream;
 
