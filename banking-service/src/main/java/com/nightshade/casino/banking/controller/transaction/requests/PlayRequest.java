@@ -1,4 +1,4 @@
-package com.nightshade.casino.controller.requests;
+package com.nightshade.casino.banking.controller.transaction.requests;
 
 import java.math.BigDecimal;
 

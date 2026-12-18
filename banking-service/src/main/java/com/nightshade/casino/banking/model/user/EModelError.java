@@ -1,9 +1,9 @@
-package com.nightshade.casino.model;
+package com.nightshade.casino.banking.model.user;
 
 import java.util.Objects;
 
-import com.nightshade.casino.utilities.EErrorCategory;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.banking.utilities.user.EErrorCategory;
+import com.nightshade.casino.banking.utilities.user.IError;
 
 /**
  * Defines errors related to invalid game model data.

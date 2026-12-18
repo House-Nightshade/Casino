@@ -1,9 +1,9 @@
-package com.nightshade.casino.controller.views;
+package com.nightshade.casino.banking.controller.user.views;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
-import com.nightshade.casino.model.IGameStateModel;
+import com.nightshade.casino.banking.model.user.IGameStateModel;
 
 /**
  * Represents a player's game statistics.

@@ -1,4 +1,4 @@
-package com.nightshade.casino.controller;
+package com.nightshade.casino.banking.controller.user;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 
-import com.nightshade.casino.controller.requests.PlayRequest;
+import com.nightshade.casino.banking.controller.user.requests.PlayRequest;
 
 /**
  * Defines the REST API contract for the One-Hand Poker application.

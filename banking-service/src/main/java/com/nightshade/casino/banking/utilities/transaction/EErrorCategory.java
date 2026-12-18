@@ -1,4 +1,4 @@
-package com.nightshade.casino.utilities;
+package com.nightshade.casino.banking.utilities.transaction;
 
 /**
  * Represents standardized categories of application errors.

@@ -1,9 +1,9 @@
-package com.nightshade.casino.factory;
+package com.nightshade.casino.banking.factory.transaction;
 
 import java.util.Objects;
 
-import com.nightshade.casino.utilities.EErrorCategory;
-import com.nightshade.casino.utilities.IError;
+import com.nightshade.casino.banking.utilities.transaction.EErrorCategory;
+import com.nightshade.casino.banking.utilities.transaction.IError;
 
 /**
  * Defines errors related to game model construction.

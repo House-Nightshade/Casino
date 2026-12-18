@@ -1,10 +1,10 @@
-package com.nightshade.casino.handler;
+package com.nightshade.casino.game.handler;
 
 import java.math.BigDecimal;
 
-import com.nightshade.casino.model.IGameStateModel;
-import com.nightshade.casino.utilities.IError;
-import com.nightshade.casino.utilities.Result;
+import com.nightshade.casino.game.model.IGameStateModel;
+import com.nightshade.casino.game.utilities.IError;
+import com.nightshade.casino.game.utilities.Result;
 
 /**
  * Defines the contract for coordinating the application operations

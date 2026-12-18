@@ -1,9 +1,9 @@
-package com.nightshade.casino.model;
+package com.nightshade.casino.banking.model.transaction;
 
 import java.math.BigDecimal;
 
-import com.nightshade.casino.model.components.CardRecord;
-import com.nightshade.casino.model.components.EHandRank;
+import com.nightshade.casino.banking.model.transaction.components.CardRecord;
+import com.nightshade.casino.banking.model.transaction.components.EHandRank;
 
 /**
  * Defines the contract for representing the state of a completed

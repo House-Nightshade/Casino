@@ -1,6 +1,6 @@
-package com.nightshade.casino.model.components;
+package com.nightshade.casino.game.model.components;
 
-import com.nightshade.casino.model.IGameStateModel;
+import com.nightshade.casino.game.model.IGameStateModel;
 
 /**
  * Defines the possible poker hand evaluation results.

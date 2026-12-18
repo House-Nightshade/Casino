@@ -1,4 +1,4 @@
-package com.nightshade.casino.utilities;
+package com.nightshade.casino.banking.utilities.user;
 
 /**
  * Defines a common contract for representing application errors.
