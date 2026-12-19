@@ -1,20 +1,23 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.controller.views;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
 import com.nightshade.casino.game.model.IGameStateModel;
-import com.nightshade.casino.game.model.components.CardRecord;
-import com.nightshade.casino.game.model.components.EHandRank;
+import com.nightshade.casino.game.model.components.ESlotLine;
+import com.nightshade.casino.game.model.components.ESlotRank;
+import com.nightshade.casino.game.model.components.ESlotSymbolCategory;
+import com.nightshade.casino.game.model.components.SymbolRecord;
 
 /**
  * Represents a detailed view of a persisted game.
  *
  * @param gameId the game ID.
- * @param playerCards the dealt cards.
- * @param handRank the evaluated hand.
+ * @param playerSymbols the dealt symbols.
+ * @param matchingLines the position of the payout lines with matching symbols.
+ * @param centerSymbolCategory the category of symbol in the center that others have to match to create a line with payout.
+ * @param slotRank the evaluated slot result.
  * @param playerBet the amount wagered.
  * @param payoutMultiplier the payout multiplier.
  * @param playerPayout the gross payout.
@@ -22,8 +25,10 @@ import com.nightshade.casino.game.model.components.EHandRank;
  */
 public record FullGameView(
         Long gameId,
-        Iterable<CardRecord> playerCards,
-        EHandRank handRank,
+        Iterable<SymbolRecord> playerSymbols,
+        Iterable<ESlotLine> matchingLines,
+        ESlotSymbolCategory centerSymbolCategory,
+        ESlotRank slotRank,
         BigDecimal playerBet,
         BigDecimal payoutMultiplier,
         BigDecimal playerPayout,
@@ -38,8 +43,10 @@ public record FullGameView(
     public FullGameView {
 
         Objects.requireNonNull(gameId);
-        Objects.requireNonNull(playerCards);
-        Objects.requireNonNull(handRank);
+        Objects.requireNonNull(playerSymbols);
+        Objects.requireNonNull(matchingLines);
+        Objects.requireNonNull(centerSymbolCategory);
+        Objects.requireNonNull(slotRank);
         Objects.requireNonNull(playerBet);
         Objects.requireNonNull(payoutMultiplier);
         Objects.requireNonNull(playerPayout);
@@ -59,8 +66,10 @@ public record FullGameView(
 
         return new FullGameView(
                 model.getGameId(),
-                model.getPlayerCards(),
-                model.getHandRank(),
+                model.getPlayerSymbols(),
+                model.getMatchingLines(),
+                model.getCenterSymbolCategory(),
+                model.getSlotRank(),
                 model.getPlayerBet(),
                 model.getPayoutMultiplier(),
                 model.getPlayerPayout(),

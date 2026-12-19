@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.engine;
 
 import java.math.BigDecimal;
@@ -9,11 +8,11 @@ import com.nightshade.casino.game.utilities.Result;
 import com.nightshade.casino.game.utilities.IError;
 
 /**
- * Defines the contract for executing the game mechanics of One-Hand Poker.
+ * Defines the contract for executing the game mechanics of Slots.
  *
  * <p>
- * Implementations are responsible for generating the player's hand,
- * evaluating the hand rank and determining the corresponding
+ * Implementations are responsible for generating the player's slot symbols,
+ * evaluating their rank and determining the corresponding
  * payout multiplier according to the game rules.
  * </p>
  *

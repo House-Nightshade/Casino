@@ -1,11 +1,10 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.factory;
 
 import java.math.BigDecimal;
 
 import com.nightshade.casino.game.model.IGameStateModel;
-import com.nightshade.casino.game.model.components.CardRecord;
+import com.nightshade.casino.game.model.components.SymbolRecord;
 import com.nightshade.casino.game.utilities.IError;
 import com.nightshade.casino.game.utilities.Result;
 
@@ -35,14 +34,14 @@ public interface IGameStateFactory {
      *
      * @param playerId the positive player ID.
      * @param playerBet the positive amount wagered.
-     * @param playerCards the five distinct cards.
+     * @param playerSymbolss the 9 symbols with distinct positions.
      * @param payoutMultiplier the non-negative payout multiplier.
      * @return the constructed game model or an error.
      */
     Result<IGameStateModel, IError> create(
             Long playerId,
             BigDecimal playerBet,
-            Iterable<CardRecord> playerCards,
+            Iterable<SymbolRecord> playerSymbols,
             BigDecimal payoutMultiplier
     );
 }

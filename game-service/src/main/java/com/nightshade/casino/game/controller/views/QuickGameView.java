@@ -1,4 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 
 package com.nightshade.casino.game.controller.views;
 
@@ -6,19 +6,19 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 import com.nightshade.casino.game.model.IGameStateModel;
-import com.nightshade.casino.game.model.components.CardRecord;
+import com.nightshade.casino.game.model.components.SymbolRecord;
 
 /**
  * Represents a simplified view of a persisted game.
  *
  * @param gameId the game ID.
- * @param playerCards the dealt cards.
+ * @param playerSymbols the dealt symbols.
  * @param playerBet the amount wagered.
  * @param playerPayout the gross payout.
  */
 public record QuickGameView(
         Long gameId,
-        Iterable<CardRecord> playerCards,
+        Iterable<SymbolRecord> playerSymbols,
         BigDecimal playerBet,
         BigDecimal playerPayout
 ) {
@@ -31,7 +31,7 @@ public record QuickGameView(
     public QuickGameView {
 
         Objects.requireNonNull(gameId);
-        Objects.requireNonNull(playerCards);
+        Objects.requireNonNull(playerSymbols);
         Objects.requireNonNull(playerBet);
         Objects.requireNonNull(playerPayout);
     }
@@ -49,7 +49,7 @@ public record QuickGameView(
 
         return new QuickGameView(
                 model.getGameId(),
-                model.getPlayerCards(),
+                model.getPlayerSymbols(),
                 model.getPlayerBet(),
                 model.getPlayerPayout()
         );

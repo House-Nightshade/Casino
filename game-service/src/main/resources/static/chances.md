@@ -1,6 +1,4 @@
-# Nur übernommen aus OneHandPoker_SpringBoot_RESTful_MVC_Example, muss noch angepasst werden! 
-
-# One-Hand Poker — Probabilities, House Edge, and Gambling Risks
+# Slot Machine — Probabilities, House Edge, and Gambling Risks
 
 ## Important gambling warning
 
@@ -32,7 +30,7 @@ A high RTP does not mean a game is safe or profitable. The longer and more frequ
 
 ### The Casino Has the Advantage
 
-This game has a theoretical Return to Player (RTP) of approximately 99.5%. This does not mean you will get 99.5% of your money back.
+This slot game has a theoretical Return to Player (RTP) of approximately 99.5%. This does not mean you will get 99.5% of your money back.
 
 The casino has a mathematical advantage over the player. While individual players may win, every game is designed to generate a profit for the casino over a sufficiently large number of bets.
 
@@ -51,9 +49,9 @@ If you or someone you know is struggling with gambling, seek professional suppor
 
 Free gambling addiction information and support in Germany:
 
-**You do not need to lose everything before asking for help.**
-
 [Check dein Spiel](https://www.check-dein-spiel.de/) – Gambling Addiction Prevention and Support
+
+**You do not need to lose everything before asking for help.**
 
 ## The House Always Wins — The Mathematics Behind Casino Games
 Casino games are mathematically designed to favor the house. Through carefully calculated probabilities and payout structures, casinos ensure that every bet generates a small expected profit for the operator.
@@ -63,74 +61,216 @@ While individual players may win, the mathematics work against them in the long 
 This is demonstrated by example through this project. The concrete mathematics are layed out below.
 The implemented game aims to be as fair and rewarding as possible to trick players into betting and demonstrate that the house wins regardless.
 
-### Deck and counting assumptions
+### Slot layout and random-symbol assumptions
 
-One round draws five different cards uniformly from a standard 52-card deck (13 ranks from 2 through Ace, four suits, no jokers). Cards are drawn without replacement. There are 2,598,960 distinct five-card hands (52 choose 5). All hands are equally likely, and each is counted in exactly one outcome category.
+Each round creates a 3-by-3 grid containing nine independently selected symbols. Every position has the same six possible symbols, and each symbol has probability `1/6` of appearing in each position:
 
-An Ace may be low in `A-2-3-4-5` or high in `10-J-Q-K-A`. It cannot wrap around: `Q-K-A-2-3` is not a straight. A royal flush is excluded from the straight-flush count, and straight flushes are excluded from ordinary straights and flushes.
+- `CHERRY`
+- `LEMON`
+- `ORANGE`
+- `BELL`
+- `DIAMOND`
+- `SEVEN`
+
+Symbols are selected independently for all nine positions. Repeated symbols are allowed; the game does not draw from a deck and does not remove a symbol after it appears.
+
+There are therefore `6^9 = 10,077,696` equally likely complete slot layouts.
+
+The six symbols are assigned to three symbol groups:
+
+| Symbol group | Symbols | Number of symbols | Probability that the centre belongs to the group |
+|---|---|---:|---:|
+| `FRUITS` | `CHERRY`, `LEMON`, `ORANGE` | 3 | 3/6 = 50% |
+| `BELL_DIAMOND` | `BELL`, `DIAMOND` | 2 | 2/6 = 33.333333% |
+| `SEVEN` | `SEVEN` | 1 | 1/6 = 16.666667% |
+
+All six individual symbols remain equally likely. The groups only determine whether a line is considered a winning line and which payout category is used.
+
+### Winning lines and winning condition
+
+Only four lines are evaluated. Every line passes through the centre position:
+
+1. Middle horizontal line
+2. Middle vertical line
+3. Top-left to bottom-right diagonal
+4. Top-right to bottom-left diagonal
+
+A line wins when all three symbols on that line belong to the same symbol group. The three symbols do not need to be identical. For example, `CHERRY`, `LEMON`, and `ORANGE` form a winning `FRUITS` line.
+
+The centre symbol is part of every evaluated line. Consequently, all winning lines in a round must match the group of the centre symbol. The four lines use four disjoint pairs of outer positions, so their match events are independent once the centre symbol is fixed.
+
+A round is a **winning round** when at least one of the four lines wins. A round with no winning line is `ZERO_LINES` and loses the full bet.
+
+### Deriving the probability of a winning line
+
+Let `s` be the number of individual symbols in the group of the centre symbol. Each of the two outer positions on a line has probability `s/6` of belonging to that same group. Therefore, the probability that a particular line wins, given the centre group, is:
+
+```text
+q = (s / 6) * (s / 6) = (s / 6)^2
+```
+
+This gives:
+
+| Centre symbol group | Group size (`s`) | Probability that one particular line wins (`q`) |
+|---|---:|---:|
+| `FRUITS` | 3 | (3/6)^2 = 1/4 = 25% |
+| `BELL_DIAMOND` | 2 | (2/6)^2 = 1/9 = 11.111111% |
+| `SEVEN` | 1 | (1/6)^2 = 1/36 = 2.777778% |
+
+Given the centre group, the number of winning lines `k` follows a binomial distribution with four lines:
+
+```text
+P(k winning lines | centre group) = C(4, k) * q^k * (1 - q)^(4 - k)
+```
+
+The probability of the centre belonging to a group of size `s` is `s/6`. Thus, the joint probability of a particular centre group and exactly `k` winning lines is:
+
+```text
+P(centre group, k winning lines)
+    = (s / 6) * C(4, k) * q^k * (1 - q)^(4 - k)
+```
+
+For exact enumeration, the number of complete layouts with a centre symbol from a group of size `s` and exactly `k` winning lines is:
+
+```text
+N(s, k) = s * C(4, k) * (s^2)^k * (36 - s^2)^(4 - k)
+```
+
+The total number of layouts is:
+
+```text
+6 * 36^4 = 6^9 = 10,077,696
+```
 
 ### Exact probabilities and payout table
 
-| Outcome | Number of hands | Probability | Total payout |
-|---|---:|---:|---:|
-| Royal Flush | 4 | 0.000154% | 4000× |
-| Straight Flush (not royal) | 36 | 0.001385% | 500× |
-| Four of a Kind | 624 | 0.024010% | 150× |
-| Full House | 3,744 | 0.144058% | 40× |
-| Flush (not straight flush) | 5,108 | 0.196540% | 20× |
-| Straight (not straight flush) | 10,200 | 0.392465% | 12× |
-| Three of a Kind | 54,912 | 2.112845% | 7× |
-| Two Pair | 123,552 | 4.753902% | 3.5× |
-| Jacks or Better (exactly one high pair) | 337,920 | 13.002124% | 1.5× |
-| Low Pair (exactly one pair of 2s–10s) | 760,320 | 29.254779% | 1× |
-| High Card (no pair or stronger hand) | 1,302,540 | 50.117739% | 0× |
-| Total | 2,598,960 | 100% | — |
+The payout table has one losing category and twelve winning categories. `ZERO_LINES` combines all layouts in which none of the four lines wins, regardless of the centre group.
 
-Percentages are rounded for display. All calculations below use exact hand counts. Total payout includes the original bet. For example, `1×` returns the original bet (no profit), `1.5×` returns the original bet plus 50% profit, and `0×` loses the entire bet.
+| Payout rank | Number of layouts | Probability | Total payout |
+|---|---:|---:|---:|
+| `ZERO_LINES` | 5,192,100 | 51.520705% | 0× |
+| `ONE_LINE_FRUITS` | 2,125,764 | 21.093750% | 1.5318× |
+| `ONE_LINE_BELL_DIAMOND` | 1,048,576 | 10.404918% | 1.9148× |
+| `ONE_LINE_SEVEN` | 171,500 | 1.701778% | 2.2977× |
+| `TWO_LINES_FRUITS` | 1,062,882 | 10.546875% | 2.4509× |
+| `TWO_LINES_BELL_DIAMOND` | 196,608 | 1.950922% | 3.0636× |
+| `TWO_LINES_SEVEN` | 7,350 | 0.072933% | 3.6763× |
+| `THREE_LINES_FRUITS` | 236,196 | 2.343750% | 3.9214× |
+| `THREE_LINES_BELL_DIAMOND` | 16,384 | 0.162577% | 4.9018× |
+| `THREE_LINES_SEVEN` | 140 | 0.001389% | 5.8821× |
+| `FOUR_LINES_FRUITS` | 19,683 | 0.195313% | 6.2743× |
+| `FOUR_LINES_BELL_DIAMOND` | 512 | 0.005081% | 7.8428× |
+| `FOUR_LINES_SEVEN` | 1 | 0.000010% | 9.4114× |
+| **Total** | **10,077,696** | **100%** | — |
+
+Percentages are rounded for display. The layout counts are exact, and all probabilities are calculated from those counts. The multipliers shown are rounded to four decimal places.
+
+Total payout includes the original bet. For example, a payout of `1.5318×` returns the original bet plus an additional `0.5318` times the bet. A payout of `0×` loses the full bet.
 
 ### How often does the player win?
 
-- Lose the full bet (high card): 1,302,540 hands, or 50.117739%.
-- Break even (pair of 2s through 10s): 760,320 hands, or 29.254779%.
-- Make a net profit (Jacks or Better and stronger): 536,100 hands, or 20.627482%.
-- Receive any payout at all (including refunds): 1,296,420 hands, or 49.882261%.
+The probability of receiving at least one winning line is the sum of all twelve non-zero payout categories:
 
-Thus, roughly half of rounds return something, but only about one in five rounds yields an actual profit. Receiving a refund is not a win in financial terms.
+```text
+Winning layouts = 4,885,596
+Winning-round probability = 4,885,596 / 10,077,696
+                        = 48.479295%
+
+Losing layouts = 5,192,100
+Losing-round probability = 5,192,100 / 10,077,696
+                        = 51.520705%
+```
+
+Because every non-zero payout multiplier is greater than `1×`, every winning round produces a theoretical net profit before monetary rounding. There is no break-even payout category in this table.
+
+The distribution by number of winning lines is:
+
+| Number of winning lines | Number of layouts | Probability |
+|---:|---:|---:|
+| 0 | 5,192,100 | 51.520705% |
+| 1 | 3,345,840 | 33.200446% |
+| 2 | 1,266,840 | 12.570730% |
+| 3 | 252,720 | 2.507716% |
+| 4 | 20,196 | 0.200403% |
+| **At least 1** | **4,885,596** | **48.479295%** |
+
+Thus, approximately 48.48% of rounds produce a payout and approximately 51.52% lose the full bet. This is close to, but not exactly, the target of a 50% winning-round probability.
+
+### How the payout multipliers are constructed
+
+The payout multipliers are designed to satisfy two ordering rules:
+
+1. For the same number of winning lines, `FRUITS` pays less than `BELL_DIAMOND`, which pays less than `SEVEN`.
+2. Any category with more winning lines pays more than every category with fewer winning lines.
+
+To define a simple payout shape before calibrating the RTP, the following relative weights are used:
+
+| Symbol group | Relative group weight |
+|---|---:|
+| `FRUITS` | 1.00 |
+| `BELL_DIAMOND` | 1.25 |
+| `SEVEN` | 1.50 |
+
+Each additional winning line multiplies the relative payout weight by `1.60`. For `k >= 1`, the unscaled relative weight is:
+
+```text
+relative_weight(group, k)
+    = group_weight(group) * 1.60^(k - 1)
+```
+
+All relative weights are then multiplied by one common calibration factor so that the theoretical RTP is 99.5%:
+
+```text
+calibration_factor = 1.531803735873066
+final_multiplier = calibration_factor * relative_weight
+```
+
+The `ZERO_LINES` multiplier is always `0×`. The resulting multipliers are rounded to four decimal places for the payout table. This rounding creates a very small difference from an exact 99.5% RTP.
 
 ### Return to player (RTP)
 
-RTP is the expected total payout divided by the total amount wagered, expressed as a percentage. Compute it by multiplying the number of hands in each category by its total payout multiplier, adding those products, and dividing by 2,598,960.
+RTP is the expected total payout divided by the total amount wagered, expressed as a percentage. It is calculated by multiplying each payout category's probability by its total payout multiplier and adding the results:
 
 ```text
-Total possible hands = 2,598,960
-Weighted payout sum = 2,585,936
-RTP (fraction) = 2,585,936 / 2,598,960 = 0.994988764737
-RTP (percentage) = 99.498876%
+RTP = sum(probability of rank * payout multiplier of rank)
 ```
+
+Using the displayed multipliers rounded to four decimal places:
+
+```text
+RTP = 0.995004839310
+RTP (percentage) = 99.500484%
+```
+
+If the unrounded calibrated multipliers are used, the theoretical RTP is exactly 99.5% by construction. The small difference above is caused only by displaying and using four-decimal multipliers.
 
 ### House edge
 
-The house edge is the casino's expected share of wagers, not the percentage of rounds the casino wins.
+The house edge is the operator's expected share of the total amount wagered. It is not the percentage of rounds in which the operator wins.
 
 ```text
 House edge = 100% - RTP
-House edge = 100% - 99.498876% = 0.501124%
+House edge = 100% - 99.500484%
+House edge = 0.499516%
 ```
 
-The game therefore targets approximately 0.5% house edge. The casino has a positive expected result on every bet, even though it can lose money on individual bets or entire sessions.
+The payout table therefore targets a house edge of approximately 0.5%. The operator can still lose money over a finite number of rounds, and an individual player can have a profitable session. The house edge describes the long-run mathematical expectation, not a guarantee about any specific session.
 
 ### Expected outcomes over many bets
 
-| Total chips wagered | Expected player payout | Expected casino profit |
-|---:|---:|---:|
-| 1,000 | 994.99 | 5.01 |
-| 100,000 | 99,498.88 | 501.12 |
-| 1,000,000 | 994,988.76 | 5,011.24 |
+The following values use the displayed four-decimal multipliers and assume that payouts are not rounded to currency units after each individual round:
 
-These figures are mathematical expectations, not guarantees. The house edge is small, but payouts are highly variable. A royal flush pays 4000× and occurs in only 4 of 2,598,960 possible hands (approximately once per 649,740 hands on average). There is no guarantee of seeing one within that number of rounds.
+| Total chips wagered | Expected player payout | Expected operator profit |
+|---:|---:|---:|
+| 1,000 | 995.00 | 5.00 |
+| 100,000 | 99,500.48 | 499.52 |
+| 1,000,000 | 995,004.84 | 4,995.16 |
+
+These are mathematical expectations, not guaranteed results. Actual outcomes vary, sometimes substantially, because the number of winning lines and the symbol group determine the payout. The rarest category, `FOUR_LINES_SEVEN`, occurs in exactly 1 of the 10,077,696 possible layouts.
+
 
 ### Why casinos tend to profit in the long run
 
-Because the expected payout is slightly less than the bet, the casino expects to retain about 0.5011% of all money wagered. For a 100-chip bet, the expected casino profit is about 0.5011 chips. Repeated wagering increases the expected total loss in proportion to the total staked.
+Because the expected payout is slightly less than the bet, the casino expects to retain about 0.5% of all money wagered. For a 100-chip bet, the expected casino profit is about 0.5 chips. Repeated wagering increases the expected total loss in proportion to the total staked.
 
 The casino does not always win: players can have winning rounds and profitable sessions, and a casino can experience losses over finite periods. The long-run mathematical advantage is not certainty. The rare, very large payouts also create substantial financial risk for an operator with insufficient reserves.

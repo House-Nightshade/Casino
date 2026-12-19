@@ -10,6 +10,7 @@ import java.util.List;
 import com.nightshade.casino.game.model.components.SymbolRecord;
 import com.nightshade.casino.game.model.components.ESlotLine;
 import com.nightshade.casino.game.model.components.ESlotSymbol;
+import com.nightshade.casino.game.model.components.ESlotSymbolCategory;
 import com.nightshade.casino.game.model.components.ESlotRank;
 import com.nightshade.casino.game.model.components.ESlotPosition;
 import com.nightshade.casino.game.utilities.ErrorResult;
@@ -41,7 +42,7 @@ public class GameStateModel implements IGameStateModel {
 
     private List<ESlotLine> matchingLines;
 
-    private ESlotSymbol centerSymbol;
+    private ESlotSymbolCategory centerSymbolCategory;
 
     private ESlotRank slotRank;
 
@@ -56,7 +57,7 @@ public class GameStateModel implements IGameStateModel {
         Long playerId,
         List<SymbolRecord> playerSymbols,
         List<ESlotLine> matchingLines,
-        ESlotSymbol centerSymbol,
+        ESlotSymbolCategory centerSymbolCategory,
         ESlotRank slotRank,
         BigDecimal playerBet,
         BigDecimal payoutMultiplier
@@ -65,7 +66,7 @@ public class GameStateModel implements IGameStateModel {
         this.playerId = playerId;
         this.playerSymbols = playerSymbols;
         this.matchingLines = matchingLines;
-        this.centerSymbol = centerSymbol;
+        this.centerSymbolCategory = centerSymbolCategory;
         this.slotRank = slotRank;
         this.playerBet = playerBet;
         this.payoutMultiplier = payoutMultiplier;
@@ -115,9 +116,9 @@ public class GameStateModel implements IGameStateModel {
         return Result.success(new GameStateModel(
             playerId,
             copiedSymbols,
-            getMatchingLines(copiedSymbols),
-            getMiddleCenterSymbol(copiedSymbols),
-            getSlotRank(copiedSymbols),
+            lines(copiedSymbols),
+            getMiddleCenterSymbol(copiedSymbols).getCategory(),
+            rank(copiedSymbols),
             playerBet.setScale(BET_SCALE),
             payoutMultiplier.setScale(MULTIPLIER_SCALE)
         ));
@@ -142,7 +143,7 @@ public class GameStateModel implements IGameStateModel {
     }
 
     @Override
-    public Iterable<ESlotLine> getSlotLines() {
+    public Iterable<ESlotLine> getMatchingLines() {
         return matchingLines;
     }
 
@@ -153,8 +154,8 @@ public class GameStateModel implements IGameStateModel {
     }
 
     @Override
-    public ESlotSymbol getCenterSymbol() {
-        return centerSymbol;
+    public ESlotSymbolCategory getCenterSymbolCategory() {
+        return centerSymbolCategory;
     }
 
     @Override
@@ -241,35 +242,35 @@ public class GameStateModel implements IGameStateModel {
         return ErrorResult.success();
     }
 
-    private static ESlotRank getSlotRank(Iterable<SymbolRecord> playerSymbols) {
-        ESlotSymbol centerSymbol = getMiddleCenterSymbol(playerSymbols);
-        int numberOfMatchingLines = getMatchingLines(playerSymbols).size();
+    private static ESlotRank rank(Iterable<SymbolRecord> playerSymbols) {
+        ESlotSymbolCategory centerSymbol = getMiddleCenterSymbol(playerSymbols).getCategory();
+        int numberOfMatchingLines = lines(playerSymbols).size();
         if (numberOfMatchingLines == 0) {
             return ESlotRank.ZERO_LINES;
         }
         switch(numberOfMatchingLines + "_" + centerSymbol) {
-            case "1_CHERRY", "1_LEMON", "1_ORANGE":
+            case "1_FRUITS":
                 return ESlotRank.ONE_LINE_FRUITS;
-            case "1_BELL", "1_DIAMOND":
-                return ESlotRank.ONE_LINE_BELL_DIAMOND;
+            case "1_GEMS":
+                return ESlotRank.ONE_LINE_GEMS;
             case "1_SEVEN":
                 return ESlotRank.ONE_LINE_SEVEN;
-            case "2_CHERRY", "2_LEMON", "2_ORANGE":
+            case "2_FRUITS":
                 return ESlotRank.TWO_LINES_FRUITS;
-            case "2_BELL", "2_DIAMOND":
-                return ESlotRank.TWO_LINES_BELL_DIAMOND;
+            case "2_GEMS":
+                return ESlotRank.TWO_LINES_GEMS;
             case "2_SEVEN":
                 return ESlotRank.TWO_LINES_SEVEN;
-            case "3_CHERRY", "3_LEMON", "3_ORANGE":
+            case "3_FRUITS":
                 return ESlotRank.THREE_LINES_FRUITS;
-            case "3_BELL", "3_DIAMOND":
-                return ESlotRank.THREE_LINES_BELL_DIAMOND;
+            case "3_GEMS":
+                return ESlotRank.THREE_LINES_GEMS;
             case "3_SEVEN":
                 return ESlotRank.THREE_LINES_SEVEN;
-            case "4_CHERRY", "4_LEMON", "4_ORANGE":
+            case "4_FRUITS":
                 return ESlotRank.FOUR_LINES_FRUITS;
-            case "4_BELL", "4_DIAMOND":
-                return ESlotRank.FOUR_LINES_BELL_DIAMOND;
+            case "4_GEMS":
+                return ESlotRank.FOUR_LINES_GEMS;
             case "4_SEVEN":
                 return ESlotRank.FOUR_LINES_SEVEN;
             default:
@@ -278,7 +279,7 @@ public class GameStateModel implements IGameStateModel {
     }
 
 
-    private static List<ESlotLine> getMatchingLines(Iterable<SymbolRecord> playerSymbols) {
+    private static List<ESlotLine> lines(Iterable<SymbolRecord> playerSymbols) {
         List<ESlotLine> matchingLines = new ArrayList<>();
         if (isHorizontal(playerSymbols)) matchingLines.add(ESlotLine.HORIZONTAL);
         if (isVertical(playerSymbols)) matchingLines.add(ESlotLine.VERTICAL);
@@ -370,25 +371,29 @@ public class GameStateModel implements IGameStateModel {
     }
 
     private static boolean isHorizontal(Iterable<SymbolRecord> playerSymbols) {
-        if (getMiddleCenterSymbol(playerSymbols) == getMiddleLeftSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getMiddleRightSymbol(playerSymbols))
+        if (getMiddleCenterSymbol(playerSymbols).getCategory() == getMiddleLeftSymbol(playerSymbols).getCategory() 
+            && getMiddleCenterSymbol(playerSymbols).getCategory() == getMiddleRightSymbol(playerSymbols).getCategory())
             return true;
         return false;
     }
 
     private static boolean isVertical(Iterable<SymbolRecord> playerSymbols) {
-        if (getMiddleCenterSymbol(playerSymbols) == getUpperCenterSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerCenterSymbol(playerSymbols))
+        if (getMiddleCenterSymbol(playerSymbols).getCategory() == getUpperCenterSymbol(playerSymbols).getCategory()
+            && getMiddleCenterSymbol(playerSymbols).getCategory() == getLowerCenterSymbol(playerSymbols).getCategory())
             return true;
         return false;
     }
 
     private static boolean isDiagonalUpperLeftToLowerRight(Iterable<SymbolRecord> playerSymbols) {
-        if (getMiddleCenterSymbol(playerSymbols) == getUpperLeftSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerRightSymbol(playerSymbols))
+        if (getMiddleCenterSymbol(playerSymbols).getCategory() == getUpperLeftSymbol(playerSymbols).getCategory() 
+            && getMiddleCenterSymbol(playerSymbols).getCategory() == getLowerRightSymbol(playerSymbols).getCategory())
             return true;
         return false;
     }
 
     private static boolean isDiagonalUpperRightToLowerLeft(Iterable<SymbolRecord> playerSymbols) {
-        if (getMiddleCenterSymbol(playerSymbols) == getUpperRightSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerLeftSymbol(playerSymbols))
+        if (getMiddleCenterSymbol(playerSymbols).getCategory() == getUpperRightSymbol(playerSymbols).getCategory() 
+            && getMiddleCenterSymbol(playerSymbols).getCategory() == getLowerLeftSymbol(playerSymbols).getCategory())
             return true;
         return false;
     }

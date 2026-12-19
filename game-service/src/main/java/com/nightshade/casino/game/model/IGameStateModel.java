@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import com.nightshade.casino.game.model.components.SymbolRecord;
 import com.nightshade.casino.game.model.components.ESlotLine;
 import com.nightshade.casino.game.model.components.ESlotRank;
-import com.nightshade.casino.game.model.components.ESlotSymbol;
+import com.nightshade.casino.game.model.components.ESlotSymbolCategory;
 
 /**
  * Defines the contract for representing the state of a completed
@@ -50,15 +50,15 @@ public interface IGameStateModel {
     Iterable<SymbolRecord> getPlayerSymbols();
 
     /**
-     * @return the symbol in the center of the middle row that the other  
+     * @return the category of the symbol in the center of the middle row that the other  
      *         symbols have to match to create a line with payout.
      */
-    ESlotSymbol getCenterSymbol();
+    ESlotSymbolCategory getCenterSymbolCategory();
 
     /**
      * @return the matching slot line(s).
      */
-    Iterable<ESlotLine> getSlotLines();
+    Iterable<ESlotLine> getMatchingLines();
 
     /**
      * @return the evaluated game result.

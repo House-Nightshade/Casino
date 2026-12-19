@@ -9,7 +9,7 @@ import jakarta.persistence.Embeddable;
  * Represents a slot symbol with its position.
  *
  * @param symbol the slot symbol.
- * @param position the slot position.
+ * @param position the position of the symbol.
  * 
  * @see IGameStateModel
  */
@@ -27,11 +27,19 @@ public record SymbolRecord(ESlotSymbol symbol, ESlotPosition position) {
         Objects.requireNonNull(position);
     }
 
+    /**
+     * @return the slot symbol
+     */
     public ESlotSymbol getSymbol() {
         return symbol;
     }
 
+    /**
+     * @return the position of the symbol
+     */
     public ESlotPosition getPosition() {
         return position;
     }
+
+    
 }
