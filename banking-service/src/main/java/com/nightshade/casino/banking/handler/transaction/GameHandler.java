@@ -2,92 +2,92 @@
 
 package com.nightshade.casino.banking.handler.transaction;
 
-import java.math.BigDecimal;
+// import java.math.BigDecimal;
 
-import com.nightshade.casino.banking.engine.transaction.IGameEngine;
-import com.nightshade.casino.banking.model.transaction.IGameStateModel;
-import com.nightshade.casino.banking.repository.transaction.IGameStateRepository;
-import com.nightshade.casino.banking.service.transaction.IUserService;
-import com.nightshade.casino.banking.utilities.transaction.ErrorResult;
-import com.nightshade.casino.banking.utilities.transaction.IError;
-import com.nightshade.casino.banking.utilities.transaction.Result;
+// import com.nightshade.casino.banking.engine.transaction.IGameEngine;
+// import com.nightshade.casino.banking.model.transaction.IGameStateModel;
+// import com.nightshade.casino.banking.repository.transaction.IGameStateRepository;
+// import com.nightshade.casino.banking.service.transaction.IUserService;
+// import com.nightshade.casino.banking.utilities.transaction.ErrorResult;
+// import com.nightshade.casino.banking.utilities.transaction.IError;
+// import com.nightshade.casino.banking.utilities.transaction.Result;
 
-public class GameHandler implements IGameHandler {
+// public class GameHandler implements IGameHandler {
 
-    private final IGameEngine gameEngine;
-    private final IGameStateRepository gameStateRepository;
-    private final IUserService userService;
+//     private final IGameEngine gameEngine;
+//     private final IGameStateRepository gameStateRepository;
+//     private final IUserService userService;
 
-    public GameHandler(
-        IGameEngine gameEngine,
-        IGameStateRepository gameStateRepository,
-        IUserService userService
-    ) {
+//     public GameHandler(
+//         IGameEngine gameEngine,
+//         IGameStateRepository gameStateRepository,
+//         IUserService userService
+//     ) {
 
-        this.gameEngine = gameEngine;
-        this.gameStateRepository = gameStateRepository;
-        this.userService = userService;
-    }
+//         this.gameEngine = gameEngine;
+//         this.gameStateRepository = gameStateRepository;
+//         this.userService = userService;
+//     }
 
-    @Override
-    public Result<IGameStateModel, IError> play(Long playerId, BigDecimal playerBet) {
+//     @Override
+//     public Result<IGameStateModel, IError> play(Long playerId, BigDecimal playerBet) {
 
-        var playerError = verifyPlayer(playerId);
+//         var playerError = verifyPlayer(playerId);
 
-        if (playerError.isFailure()) {
+//         if (playerError.isFailure()) {
 
-            return Result.failure(playerError);
-        }
+//             return Result.failure(playerError);
+//         }
 
-        var playedGame = gameEngine.play(playerId, playerBet);
+//         var playedGame = gameEngine.play(playerId, playerBet);
 
-        if (playedGame.isFailure()) {
+//         if (playedGame.isFailure()) {
 
-            return Result.failure(playedGame);
-        }
+//             return Result.failure(playedGame);
+//         }
 
-        return gameStateRepository.save(playedGame.getSuccessData());
-    }
+//         return gameStateRepository.save(playedGame.getSuccessData());
+//     }
 
-    @Override
-    public Result<IGameStateModel, IError> getGame(Long id) {
+//     @Override
+//     public Result<IGameStateModel, IError> getGame(Long id) {
 
-        return gameStateRepository.findById(id);
-    }
+//         return gameStateRepository.findById(id);
+//     }
 
-    @Override
-    public Result<Iterable<IGameStateModel>, IError> getGames() {
+//     @Override
+//     public Result<Iterable<IGameStateModel>, IError> getGames() {
 
-        return gameStateRepository.findAll();
-    }
+//         return gameStateRepository.findAll();
+//     }
 
-    @Override
-    public Result<Iterable<IGameStateModel>, IError> getPlayerGames(Long id) {
+//     @Override
+//     public Result<Iterable<IGameStateModel>, IError> getPlayerGames(Long id) {
 
-        var playerError = verifyPlayer(id);
+//         var playerError = verifyPlayer(id);
 
-        if (playerError.isFailure()) {
+//         if (playerError.isFailure()) {
 
-            return Result.failure(playerError);
-        }
+//             return Result.failure(playerError);
+//         }
 
-        return gameStateRepository.findAllByPlayerId(id);
-    }
+//         return gameStateRepository.findAllByPlayerId(id);
+//     }
 
-    private ErrorResult<IError> verifyPlayer(Long playerId) {
+//     private ErrorResult<IError> verifyPlayer(Long playerId) {
 
-        var player = userService.exists(playerId);
+//         var player = userService.exists(playerId);
 
-        if (player.isFailure()) {
+//         if (player.isFailure()) {
 
-            return ErrorResult.failure(player.getFailureData());
-        }
+//             return ErrorResult.failure(player.getFailureData());
+//         }
 
-        if (!player.getSuccessData()) {
+//         if (!player.getSuccessData()) {
 
-            return ErrorResult.failure(EHandlerError.PLAYER_NOT_FOUND);
-        }
+//             return ErrorResult.failure(EHandlerError.PLAYER_NOT_FOUND);
+//         }
 
-        return ErrorResult.success();
-    }
-}
+//         return ErrorResult.success();
+//     }
+// }
