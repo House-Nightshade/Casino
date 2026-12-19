@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.handler;
 
 import java.math.BigDecimal;
@@ -72,6 +71,11 @@ public class GameHandler implements IGameHandler {
         }
 
         return gameStateRepository.findAllByPlayerId(id);
+    }
+
+    @Override
+    public Result<Void, IError> deleteGame(Long id) {
+        return gameStateRepository.deleteById(id);
     }
 
     private ErrorResult<IError> verifyPlayer(Long playerId) {

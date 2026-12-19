@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.repository;
 
 import java.util.ArrayList;
@@ -46,6 +45,26 @@ public class GameStateRepository implements IGameStateRepository {
         catch (DataAccessException exception) {
 
             return Result.failure(ERepositoryError.RETRIEVAL_FAILED);
+        }
+    }
+
+    @Override
+    public Result<Void, IError> deleteById(Long id) {
+
+        try {
+
+            if (!jpaRepository.existsById(id)) {
+
+                return Result.failure(ERepositoryError.GAME_NOT_FOUND);
+            }
+
+            jpaRepository.deleteById(id);
+
+            return Result.success(null);
+        }
+        catch (DataAccessException exception) {
+
+            return Result.failure(ERepositoryError.DELETE_FAILED);
         }
     }
 

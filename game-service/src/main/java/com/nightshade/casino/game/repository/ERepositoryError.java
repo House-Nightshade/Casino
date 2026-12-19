@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.repository;
 
 import java.util.Objects;
@@ -18,7 +17,8 @@ public enum ERepositoryError implements IError {
 
     GAME_NOT_FOUND(EErrorCategory.NOT_FOUND, "No game exists for the specified game ID."),
     PERSISTENCE_FAILED(EErrorCategory.INTERNAL_ERROR, "The game could not be persisted."),
-    RETRIEVAL_FAILED(EErrorCategory.INTERNAL_ERROR, "The persisted games could not be retrieved.");
+    RETRIEVAL_FAILED(EErrorCategory.INTERNAL_ERROR, "The persisted games could not be retrieved."),
+    DELETE_FAILED(EErrorCategory.INTERNAL_ERROR, "The game could not be deleted.");
     
     private final EErrorCategory code;
     private final String message;

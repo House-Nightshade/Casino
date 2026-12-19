@@ -1,3 +1,4 @@
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.controller;
 
 import org.springframework.http.ResponseEntity;

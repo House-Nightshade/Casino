@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.repository;
 
 import com.nightshade.casino.game.model.IGameStateModel;
@@ -54,4 +53,12 @@ public interface IGameStateRepository {
      * @return the game models, an empty collection or an error.
      */
     Result<Iterable<IGameStateModel>, IError> findAllByPlayerId(Long playerId);
+
+    /**
+     * Deletes a game by its ID.
+     *
+     * @param id the game ID.
+     * @return confirmation of the deletion or an error.
+     */
+    Result<Void, IError> deleteById(Long id);
 }

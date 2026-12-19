@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.handler;
 
 import java.math.BigDecimal;
@@ -10,7 +9,7 @@ import com.nightshade.casino.game.utilities.Result;
 
 /**
  * Defines the contract for coordinating the application operations
- * of One-Hand Poker.
+ * of slots.
  *
  * <p>
  * Implementations coordinate the game engine, repository and
@@ -45,7 +44,7 @@ public interface IGameHandler {
     /**
      * Retrieves all persisted games.
      *
-     * @return the game models, an empty collection or an error.
+     * @return the game models or an empty collection
      */
     Result<Iterable<IGameStateModel>, IError> getGames();
 
@@ -54,8 +53,16 @@ public interface IGameHandler {
      * all persisted games associated with that player.
      *
      * @param id the positive player ID.
-     * @return the player's game models, an empty collection
-     *         if no games exist, or an error.
+     * @return the player's game models or an empty collection
+     *         if no games exist.
      */
     Result<Iterable<IGameStateModel>, IError> getPlayerGames(Long id);
+
+    /**
+     * Deletes a persisted game by its ID.
+     *
+     * @param id the game ID.
+     * @return confirmation of the deletion or an error.
+     */
+    Result<Void, IError> deleteGame(Long id);
 }

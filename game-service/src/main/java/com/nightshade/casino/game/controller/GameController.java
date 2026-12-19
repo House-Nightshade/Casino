@@ -1,5 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Achtung: Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.controller;
 
 import java.io.IOException;
@@ -24,8 +23,8 @@ import com.nightshade.casino.game.utilities.IError;
 
 public class GameController implements IGameController {
 
-    private static final String RULES_PATH = "classpath:static/rules.md";
-    private static final String CHANCES_PATH = "classpath:static/chances.md";
+    private static final String RULES_PATH = "classpath:resources/static/rules.md";
+    private static final String CHANCES_PATH = "classpath:resources/static/chances.md";
 
     private final IGameHandler gameHandler;
     private final ResourceLoader resourceLoader;
@@ -115,6 +114,16 @@ public class GameController implements IGameController {
         for (IGameStateModel game : games) views.add(QuickGameView.of(game));
         
         return views;
+    }
+
+    @Override
+    public ResponseEntity<?> deleteGame(Long game_id) {
+
+        var result = gameHandler.deleteGame(game_id);
+
+        if (result.isFailure()) return error(result.getFailureData());
+        
+        return ResponseEntity.ok().build();
     }
 
     private ResponseEntity<String> markdown(String path, EControllerError unavailable) {
