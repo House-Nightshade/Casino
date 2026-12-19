@@ -7,7 +7,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.provider.Arguments;
 import org.springframework.dao.DataAccessResourceFailureException;
 
-import com.nightshade.casino.game.utilities.transaction.IError;
+import com.nightshade.casino.banking.utilities.transaction.IError;
 
 class GameStateRepositoryTestCases {
 

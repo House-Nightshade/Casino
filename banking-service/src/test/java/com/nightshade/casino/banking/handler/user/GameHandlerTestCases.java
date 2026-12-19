@@ -4,9 +4,9 @@ package com.nightshade.casino.banking.handler.user;
 
 import java.util.stream.Stream;
 
-import com.nightshade.casino.game.model.user.EModelError;
-import com.nightshade.casino.game.repository.user.ERepositoryError;
-import com.nightshade.casino.game.utilities.user.IError;
+import com.nightshade.casino.banking.model.user.EModelError;
+import com.nightshade.casino.banking.repository.user.ERepositoryError;
+import com.nightshade.casino.banking.utilities.user.IError;
 
 final class GameHandlerTestCases {
 
