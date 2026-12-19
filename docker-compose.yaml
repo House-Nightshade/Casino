@@ -4,7 +4,9 @@ services:
   # ---------- Spring Boot Application Banking-Service ----------
   banking-app:
     # Build the application image using the local Dockerfile
-    build: .
+    build:
+      context: .
+      dockerfile: banking-service/dockerfile
     container_name: banking-app
 
     # Expose the REST API
@@ -30,7 +32,9 @@ services:
   # ---------- Spring Boot Application Game-Service ----------
   game-app:
     # Build the application image using the local Dockerfile
-    build: .
+    build:
+      context: .
+      dockerfile: game-service/dockerfile
     container_name: game-app
 
     # Expose the REST API
