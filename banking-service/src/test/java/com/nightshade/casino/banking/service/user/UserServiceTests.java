@@ -1,116 +1,28 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
 package com.nightshade.casino.banking.service.user;
 
+import com.nightshade.casino.banking.model.user.User;
+import com.nightshade.casino.banking.repository.user.UserRepository;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestClient;
+import org.mockito.ArgumentCaptor;
 
-import com.nightshade.casino.banking.utilities.user.IError;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoMoreInteractions;
-import static org.mockito.Mockito.when;
-
-@ExtendWith(MockitoExtension.class)
 class UserServiceTests {
-
-    private static final String CASES = "com.nightshade.casino.banking.service.user.UserServiceTestCases#";
-    private static final String USER_PATH = "/api/user/{userId}";
-    private static final Long USER_ID = 1L;
-
-    @Mock private RestClient restClient;
-    @Mock private RestClient.RequestHeadersUriSpec<?> userRequest;
-    @Mock private RestClient.RequestHeadersSpec<?> userRequestHeaders;
-    @Mock private RestClient.ResponseSpec userResponse;
-
-    @InjectMocks
-    private UserService userService;
-
     @Test
-    void exists_whenUserExists_thenReturnsSuccessResultWithTrue() {
+    void savesNewUserAndReturnsRepositoryResult() {
+        UserRepository repository = mock(UserRepository.class);
+        User persisted = mock(User.class);
+        when(repository.save(any(User.class))).thenReturn(persisted);
 
-        doReturn(userRequest).when(restClient).get();
-        doReturn(userRequestHeaders).when(userRequest).uri(eq(USER_PATH), eq(USER_ID));
-        doReturn(userResponse).when(userRequestHeaders).retrieve();
-        when(userResponse.toBodilessEntity()).thenReturn(ResponseEntity.ok().build());
+        User result = new UserService(repository).createUser("Ada", "Lovelace");
 
-        var result = userService.exists(USER_ID);
-
-        assertTrue(result.isSuccess());
-        assertEquals(true, result.getSuccessData()); 
-        verify(restClient, times(1)).get();
-        verify(userRequest, times(1)).uri(eq(USER_PATH), eq(USER_ID));
-        verify(userRequestHeaders, times(1)).retrieve();
-        verify(userResponse, times(1)).toBodilessEntity();
-        verifyNoMoreInteractions(restClient, userRequest, userRequestHeaders, userResponse);
-    }
-
-    @Test
-    void exists_whenUserIsMissing_thenReturnsSuccessResultWithFalse() {
-
-        doReturn(userRequest).when(restClient).get();
-        doReturn(userRequestHeaders).when(userRequest).uri(eq(USER_PATH), eq(USER_ID));
-        doReturn(userResponse).when(userRequestHeaders).retrieve();
-        when(userResponse.toBodilessEntity()).thenThrow(notFound());
-
-        var result = userService.exists(USER_ID);
-
-        assertTrue(result.isSuccess());
-        assertEquals(false, result.getSuccessData());    
-        verify(restClient, times(1)).get();
-        verify(userRequest, times(1)).uri(eq(USER_PATH), eq(USER_ID));
-        verify(userRequestHeaders, times(1)).retrieve();
-        verify(userResponse, times(1)).toBodilessEntity();
-        verifyNoMoreInteractions(restClient, userRequest, userRequestHeaders, userResponse);
-    }
-
-    @ParameterizedTest
-    @MethodSource(CASES + "verificationFailures")
-    void exists_whenVerificationFails_thenReturnsFailureResultWithExpectedError(
-        RuntimeException clientFailure,
-        IError expectedError
-    ) {
-
-        doReturn(userRequest).when(restClient).get();
-        doReturn(userRequestHeaders).when(userRequest).uri(eq(USER_PATH), eq(USER_ID));
-        doReturn(userResponse).when(userRequestHeaders).retrieve();
-        when(userResponse.toBodilessEntity()).thenThrow(clientFailure);
-
-        var result = userService.exists(USER_ID);
-
-        assertTrue(result.isFailure());
-        assertEquals(expectedError, result.getFailureData());
-        assertEquals(expectedError.getMessage(), result.getFailureData().getMessage()); 
-        verify(restClient, times(1)).get();
-        verify(userRequest, times(1)).uri(eq(USER_PATH), eq(USER_ID));
-        verify(userRequestHeaders, times(1)).retrieve();
-        verify(userResponse, times(1)).toBodilessEntity();
-        verifyNoMoreInteractions(restClient, userRequest, userRequestHeaders, userResponse);
-    }
-
-    private static HttpClientErrorException notFound() {
-
-        return HttpClientErrorException.create(
-            HttpStatus.NOT_FOUND,
-            "Not Found",
-            HttpHeaders.EMPTY,
-            new byte[0],
-            null
-        );
+        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
+        verify(repository).save(captor.capture());
+        User submitted = captor.getValue();
+        assertNull(submitted.getUserId());
+        assertEquals("Ada", submitted.getFirstName());
+        assertEquals("Lovelace", submitted.getLastName());
+        assertSame(persisted, result);
     }
 }
