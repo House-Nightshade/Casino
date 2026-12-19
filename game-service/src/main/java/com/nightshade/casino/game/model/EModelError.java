@@ -1,4 +1,4 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 
 package com.nightshade.casino.game.model;
 
@@ -17,7 +17,7 @@ import com.nightshade.casino.game.utilities.IError;
 public enum EModelError implements IError {
 
     INVALID_PLAYER_ID(EErrorCategory.INVALID_INPUT, "The player ID must not be null and must be greater than zero."),
-    INVALID_PLAYER_CARDS(EErrorCategory.INVALID_INPUT, "The player card array must not be null or contain null elements."),
+    INVALID_PLAYER_SYMBOLS(EErrorCategory.INVALID_INPUT, "The player symbol array must not be null or contain null elements."),
     INVALID_PLAYER_BET(EErrorCategory.INVALID_INPUT, "The player bet must not be null, must be greater than zero, and must have at most two decimal places."),
     INVALID_PAYOUT_MULTIPLIER(EErrorCategory.INVALID_INPUT, "The payout multiplier must not be null, must be greater than or equal to zero, and must have at most one decimal place.");
     

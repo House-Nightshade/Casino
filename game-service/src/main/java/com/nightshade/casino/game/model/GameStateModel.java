@@ -1,21 +1,17 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+//Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 
-import com.nightshade.casino.game.model.components.CardRecord;
-import com.nightshade.casino.game.model.components.ECardRank;
-import com.nightshade.casino.game.model.components.ECardSuit;
-import com.nightshade.casino.game.model.components.EHandRank;
+import com.nightshade.casino.game.model.components.SymbolRecord;
+import com.nightshade.casino.game.model.components.ESlotLine;
+import com.nightshade.casino.game.model.components.ESlotSymbol;
+import com.nightshade.casino.game.model.components.ESlotRank;
+import com.nightshade.casino.game.model.components.ESlotPosition;
 import com.nightshade.casino.game.utilities.ErrorResult;
 import com.nightshade.casino.game.utilities.IError;
 import com.nightshade.casino.game.utilities.Result;
@@ -29,7 +25,7 @@ import jakarta.persistence.Id;
 @Entity
 public class GameStateModel implements IGameStateModel {
 
-    private static final int HAND_SIZE = 5;
+    private static final int SLOTS_SIZE = 9;
     private static final int BET_SCALE = 2;
     private static final int MULTIPLIER_SCALE = 1;
     private static final int PAYOUT_SCALE = 2;
@@ -41,9 +37,13 @@ public class GameStateModel implements IGameStateModel {
     private Long playerId;
 
     @ElementCollection
-    private List<CardRecord> playerCards;
+    private List<SymbolRecord> playerSymbols;
 
-    private EHandRank handRank;
+    private List<ESlotLine> matchingLines;
+
+    private ESlotSymbol centerSymbol;
+
+    private ESlotRank slotRank;
 
     private BigDecimal playerBet;
 
@@ -54,22 +54,26 @@ public class GameStateModel implements IGameStateModel {
 
     private GameStateModel(
         Long playerId,
-        List<CardRecord> playerCards,
-        EHandRank handRank,
+        List<SymbolRecord> playerSymbols,
+        List<ESlotLine> matchingLines,
+        ESlotSymbol centerSymbol,
+        ESlotRank slotRank,
         BigDecimal playerBet,
         BigDecimal payoutMultiplier
     ) {
 
         this.playerId = playerId;
-        this.playerCards = playerCards;
-        this.handRank = handRank;
+        this.playerSymbols = playerSymbols;
+        this.matchingLines = matchingLines;
+        this.centerSymbol = centerSymbol;
+        this.slotRank = slotRank;
         this.playerBet = playerBet;
         this.payoutMultiplier = payoutMultiplier;
     }
 
     public static Result<IGameStateModel, IError> create(
         Long playerId,
-        Iterable<CardRecord> playerCards,
+        Iterable<SymbolRecord> playerSymbols,
         BigDecimal playerBet,
         BigDecimal payoutMultiplier
     ) {
@@ -81,11 +85,11 @@ public class GameStateModel implements IGameStateModel {
             return Result.failure(playerIdValidationResult);
         }
 
-        var playerCardsValidationResult = validatePlayerCards(playerCards);
+        var playerSymbolsValidationResult = validatePlayerSymbols(playerSymbols);
 
-        if (playerCardsValidationResult.isFailure()) {
+        if (playerSymbolsValidationResult.isFailure()) {
 
-            return Result.failure(playerCardsValidationResult);
+            return Result.failure(playerSymbolsValidationResult);
         }
 
         var playerBetValidationResult = validatePlayerBet(playerBet);
@@ -102,16 +106,18 @@ public class GameStateModel implements IGameStateModel {
             return Result.failure(payoutMultiplierValidationResult);
         }
 
-        var cards = new ArrayList<CardRecord>(HAND_SIZE);
+        var symbols = new ArrayList<SymbolRecord>(SLOTS_SIZE);
 
-        playerCards.forEach(cards::add);
+        playerSymbols.forEach(symbols::add);
 
-        var copiedCards = new ArrayList<>(cards);
+        var copiedSymbols = new ArrayList<>(symbols);
 
         return Result.success(new GameStateModel(
             playerId,
-            copiedCards,
-            rank(copiedCards),
+            copiedSymbols,
+            getMatchingLines(copiedSymbols),
+            getMiddleCenterSymbol(copiedSymbols),
+            getSlotRank(copiedSymbols),
             playerBet.setScale(BET_SCALE),
             payoutMultiplier.setScale(MULTIPLIER_SCALE)
         ));
@@ -130,15 +136,25 @@ public class GameStateModel implements IGameStateModel {
     }
 
     @Override
-    public Iterable<CardRecord> getPlayerCards() {
+    public Iterable<SymbolRecord> getPlayerSymbols() {
 
-        return playerCards;
+        return playerSymbols;
     }
 
     @Override
-    public EHandRank getHandRank() {
+    public Iterable<ESlotLine> getSlotLines() {
+        return matchingLines;
+    }
 
-        return handRank;
+    @Override
+    public ESlotRank getSlotRank() {
+
+        return slotRank;
+    }
+
+    @Override
+    public ESlotSymbol getCenterSymbol() {
+        return centerSymbol;
     }
 
     @Override
@@ -177,29 +193,29 @@ public class GameStateModel implements IGameStateModel {
         return ErrorResult.success();
     }
 
-    private static ErrorResult<IError> validatePlayerCards(Iterable<CardRecord> playerCards) {
+    private static ErrorResult<IError> validatePlayerSymbols(Iterable<SymbolRecord> playerSymbols) {
 
-        if (playerCards == null) {
+        if (playerSymbols == null) {
 
-            return ErrorResult.failure(EModelError.INVALID_PLAYER_CARDS);
+            return ErrorResult.failure(EModelError.INVALID_PLAYER_SYMBOLS);
         }
 
-        var seen = new HashSet<CardRecord>();
+        var taken = new HashSet<ESlotPosition>();
         var count = 0;
 
-        for (var card : playerCards) {
+        for (var symbol : playerSymbols) {
 
-            if (card == null || !seen.add(card)) {
+            if (symbol == null || !taken.add(symbol.getPosition())) {
 
-                return ErrorResult.failure(EModelError.INVALID_PLAYER_CARDS);
+                return ErrorResult.failure(EModelError.INVALID_PLAYER_SYMBOLS);
             }
 
             count++;
         }
 
-        if (count != HAND_SIZE) {
+        if (count != SLOTS_SIZE) {
 
-            return ErrorResult.failure(EModelError.INVALID_PLAYER_CARDS);
+            return ErrorResult.failure(EModelError.INVALID_PLAYER_SYMBOLS);
         }
 
         return ErrorResult.success();
@@ -225,157 +241,156 @@ public class GameStateModel implements IGameStateModel {
         return ErrorResult.success();
     }
 
-    private static EHandRank rank(Iterable<CardRecord> playerCards) {
-
-        if (isRoyalFlush(playerCards)) return EHandRank.ROYAL_FLUSH;
-        if (isStraightFlush(playerCards)) return EHandRank.STRAIGHT_FLUSH;
-        if (isFourOfAKind(playerCards)) return EHandRank.FOUR_OF_A_KIND;
-        if (isFullHouse(playerCards)) return EHandRank.FULL_HOUSE;
-        if (isFlush(playerCards)) return EHandRank.FLUSH;
-        if (isStraight(playerCards)) return EHandRank.STRAIGHT;
-        if (isThreeOfAKind(playerCards)) return EHandRank.THREE_OF_A_KIND;
-        if (isTwoPair(playerCards)) return EHandRank.TWO_PAIR;
-        if (isJacksOrBetter(playerCards)) return EHandRank.JACKS_OR_BETTER;
-        if (isLowPair(playerCards)) return EHandRank.LOW_PAIR;
-
-        return EHandRank.HIGH_CARD;
-    }
-
-    private static boolean isRoyalFlush(Iterable<CardRecord> playerCards) {
-
-        return isFlush(playerCards) && countRanks(playerCards).keySet().equals(EnumSet.of(
-            ECardRank.TEN,
-            ECardRank.JACK,
-            ECardRank.QUEEN,
-            ECardRank.KING,
-            ECardRank.ACE
-        ));
-    }
-
-    private static boolean isStraightFlush(Iterable<CardRecord> playerCards) {
-
-        return isStraight(playerCards) && isFlush(playerCards);
-    }
-
-    private static boolean isFourOfAKind(Iterable<CardRecord> playerCards) {
-
-        return countRanks(playerCards).containsValue(4);
-    }
-
-    private static boolean isFullHouse(Iterable<CardRecord> playerCards) {
-
-        var ranks = countRanks(playerCards);
-
-        return ranks.containsValue(3) && ranks.containsValue(2);
-    }
-
-    private static boolean isFlush(Iterable<CardRecord> playerCards) {
-
-        ECardSuit suit = null;
-
-        for (var card : playerCards) {
-
-            if (suit == null) suit = card.suit();
-            
-            if (card.suit() != suit) return false;   
+    private static ESlotRank getSlotRank(Iterable<SymbolRecord> playerSymbols) {
+        ESlotSymbol centerSymbol = getMiddleCenterSymbol(playerSymbols);
+        int numberOfMatchingLines = getMatchingLines(playerSymbols).size();
+        if (numberOfMatchingLines == 0) {
+            return ESlotRank.ZERO_LINES;
         }
-
-        return true;
-    }
-
-    private static boolean isStraight(Iterable<CardRecord> playerCards) {
-
-        var ranks = countRanks(playerCards).keySet();
-
-        var lowStraight = EnumSet.of(ECardRank.ACE, ECardRank.TWO, ECardRank.THREE, ECardRank.FOUR, ECardRank.FIVE);
-
-        if (ranks.equals(lowStraight)) return true;    
-        
-        if (ranks.size() != HAND_SIZE) return false;
-        
-        var lowest = Integer.MAX_VALUE;
-        var highest = Integer.MIN_VALUE;
-
-        for (var rank : ranks) {
-
-            var value = rankValue(rank);
-
-            lowest = Math.min(lowest, value);
-            highest = Math.max(highest, value);
+        switch(numberOfMatchingLines + "_" + centerSymbol) {
+            case "1_CHERRY", "1_LEMON", "1_ORANGE":
+                return ESlotRank.ONE_LINE_FRUITS;
+            case "1_BELL", "1_DIAMOND":
+                return ESlotRank.ONE_LINE_BELL_DIAMOND;
+            case "1_SEVEN":
+                return ESlotRank.ONE_LINE_SEVEN;
+            case "2_CHERRY", "2_LEMON", "2_ORANGE":
+                return ESlotRank.TWO_LINES_FRUITS;
+            case "2_BELL", "2_DIAMOND":
+                return ESlotRank.TWO_LINES_BELL_DIAMOND;
+            case "2_SEVEN":
+                return ESlotRank.TWO_LINES_SEVEN;
+            case "3_CHERRY", "3_LEMON", "3_ORANGE":
+                return ESlotRank.THREE_LINES_FRUITS;
+            case "3_BELL", "3_DIAMOND":
+                return ESlotRank.THREE_LINES_BELL_DIAMOND;
+            case "3_SEVEN":
+                return ESlotRank.THREE_LINES_SEVEN;
+            case "4_CHERRY", "4_LEMON", "4_ORANGE":
+                return ESlotRank.FOUR_LINES_FRUITS;
+            case "4_BELL", "4_DIAMOND":
+                return ESlotRank.FOUR_LINES_BELL_DIAMOND;
+            case "4_SEVEN":
+                return ESlotRank.FOUR_LINES_SEVEN;
+            default:
+                throw new IllegalStateException("Unexpected number of matching lines: " + numberOfMatchingLines);
         }
-
-        return highest - lowest == HAND_SIZE - 1;
     }
 
-    private static boolean isThreeOfAKind(Iterable<CardRecord> playerCards) {
 
-        var ranks = countRanks(playerCards);
+    private static List<ESlotLine> getMatchingLines(Iterable<SymbolRecord> playerSymbols) {
+        List<ESlotLine> matchingLines = new ArrayList<>();
+        if (isHorizontal(playerSymbols)) matchingLines.add(ESlotLine.HORIZONTAL);
+        if (isVertical(playerSymbols)) matchingLines.add(ESlotLine.VERTICAL);
+        if (isDiagonalUpperLeftToLowerRight(playerSymbols)) matchingLines.add(ESlotLine.DIAGONAL_UPPER_LEFT_TO_LOWER_RIGHT);
+        if (isDiagonalUpperRightToLowerLeft(playerSymbols)) matchingLines.add(ESlotLine.DIAGONAL_UPPER_RIGHT_TO_LOWER_LEFT);
 
-        return ranks.containsValue(3) && !ranks.containsValue(2);
+        return matchingLines;
     }
 
-    private static boolean isTwoPair(Iterable<CardRecord> playerCards) {
-
-        return Collections.frequency(countRanks(playerCards).values(), 2) == 2;
-    }
-
-    private static boolean isJacksOrBetter(Iterable<CardRecord> playerCards) {
-
-        var ranks = countRanks(playerCards);
-
-        if (Collections.frequency(ranks.values(), 2) != 1) return false;
-        
-        for (var rankCount : ranks.entrySet()) {
-
-            if (rankCount.getValue() == 2) {
-
-                return rankValue(rankCount.getKey()) >= rankValue(ECardRank.JACK);
+    private static ESlotSymbol getMiddleCenterSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.MIDDLE_CENTER) {
+                return symbol.getSymbol();
             }
         }
-
-        return false;
+        return null; 
     }
 
-    private static boolean isLowPair(Iterable<CardRecord> playerCards) {
-
-        var ranks = countRanks(playerCards);
-
-        if (Collections.frequency(ranks.values(), 2) != 1) return false;
-        
-        for (var rankCount : ranks.entrySet()) {
-
-            if (rankCount.getValue() == 2) return rankValue(rankCount.getKey()) < rankValue(ECardRank.JACK);
+    private static ESlotSymbol getMiddleLeftSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.MIDDLE_LEFT) {
+                return symbol.getSymbol();
+            }
         }
+        return null; 
+    }
 
+    private static ESlotSymbol getMiddleRightSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.MIDDLE_RIGHT) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getUpperLeftSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.UPPER_LEFT) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getUpperCenterSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.UPPER_CENTER) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getUpperRightSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.UPPER_RIGHT) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getLowerLeftSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.LOWER_LEFT) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getLowerCenterSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.LOWER_CENTER) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static ESlotSymbol getLowerRightSymbol(Iterable<SymbolRecord> playerSymbols) {
+        for (var symbol : playerSymbols) {
+            if (symbol.getPosition() == ESlotPosition.LOWER_RIGHT) {
+                return symbol.getSymbol();
+            }
+        }
+        return null; 
+    }
+
+    private static boolean isHorizontal(Iterable<SymbolRecord> playerSymbols) {
+        if (getMiddleCenterSymbol(playerSymbols) == getMiddleLeftSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getMiddleRightSymbol(playerSymbols))
+            return true;
         return false;
     }
 
-    private static Map<ECardRank, Integer> countRanks(Iterable<CardRecord> playerCards) {
-
-        Map<ECardRank, Integer> ranks = new EnumMap<>(ECardRank.class);
-
-        for (var card : playerCards) ranks.merge(card.rank(), 1, Integer::sum);
-        
-        return ranks;
+    private static boolean isVertical(Iterable<SymbolRecord> playerSymbols) {
+        if (getMiddleCenterSymbol(playerSymbols) == getUpperCenterSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerCenterSymbol(playerSymbols))
+            return true;
+        return false;
     }
 
-    private static int rankValue(ECardRank rank) {
-
-        return switch (rank) {
-
-            case TWO -> 2;
-            case THREE -> 3;
-            case FOUR -> 4;
-            case FIVE -> 5;
-            case SIX -> 6;
-            case SEVEN -> 7;
-            case EIGHT -> 8;
-            case NINE -> 9;
-            case TEN -> 10;
-            case JACK -> 11;
-            case QUEEN -> 12;
-            case KING -> 13;
-            case ACE -> 14;
-        };
+    private static boolean isDiagonalUpperLeftToLowerRight(Iterable<SymbolRecord> playerSymbols) {
+        if (getMiddleCenterSymbol(playerSymbols) == getUpperLeftSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerRightSymbol(playerSymbols))
+            return true;
+        return false;
     }
+
+    private static boolean isDiagonalUpperRightToLowerLeft(Iterable<SymbolRecord> playerSymbols) {
+        if (getMiddleCenterSymbol(playerSymbols) == getUpperRightSymbol(playerSymbols) && getMiddleCenterSymbol(playerSymbols) == getLowerLeftSymbol(playerSymbols))
+            return true;
+        return false;
+    }
+
 }

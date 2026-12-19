@@ -1,25 +1,26 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
-
+// Datei übernommen aus der Vorlage aus Github und bereits angepasst
 package com.nightshade.casino.game.model;
 
 import java.math.BigDecimal;
 
-import com.nightshade.casino.game.model.components.CardRecord;
-import com.nightshade.casino.game.model.components.EHandRank;
+import com.nightshade.casino.game.model.components.SymbolRecord;
+import com.nightshade.casino.game.model.components.ESlotLine;
+import com.nightshade.casino.game.model.components.ESlotRank;
+import com.nightshade.casino.game.model.components.ESlotSymbol;
 
 /**
  * Defines the contract for representing the state of a completed
- * One-Hand Poker game.
+ * slot machine game.
  *
  * <p>
  * A game state model contains the player identifier, the player's
- * bet, the dealt cards, the evaluated game result and the
+ * bet, the dealt symbols, the evaluated game result and the
  * corresponding payout information.
  * </p>
  *
  * <p>
  * A valid game state contains a positive player identifier,
- * a positive bet, exactly five distinct cards, a valid game result,
+ * a positive bet, exactly 9 symbols with distinct positions, a valid game result,
  * a non-negative payout multiplier and a non-negative payout.
  * </p>
  *
@@ -43,15 +44,26 @@ public interface IGameStateModel {
     Long getPlayerId();
 
     /**
-     * @return an immutable collection of exactly five distinct,
-     *         non-null cards dealt to the player.
+     * @return an immutable collection of exactly 9
+     *         non-null symbols with distinct positions dealt to the player.
      */
-    Iterable<CardRecord> getPlayerCards();
+    Iterable<SymbolRecord> getPlayerSymbols();
 
     /**
-     * @return the evaluated hand.
+     * @return the symbol in the center of the middle row that the other  
+     *         symbols have to match to create a line with payout.
      */
-    EHandRank getHandRank();
+    ESlotSymbol getCenterSymbol();
+
+    /**
+     * @return the matching slot line(s).
+     */
+    Iterable<ESlotLine> getSlotLines();
+
+    /**
+     * @return the evaluated game result.
+     */
+    ESlotRank getSlotRank();
 
     /**
      * @return the positive amount wagered.
