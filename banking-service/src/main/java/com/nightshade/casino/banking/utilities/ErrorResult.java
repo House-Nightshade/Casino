@@ -1,7 +1,6 @@
 // Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
 
-package com.nightshade.casino.banking.utilities.transaction;
-
+package com.nightshade.casino.banking.utilities;
 import java.util.Objects;
 
 /**
