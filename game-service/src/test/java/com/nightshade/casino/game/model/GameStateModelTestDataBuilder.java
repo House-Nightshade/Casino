@@ -1,57 +1,57 @@
-// Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
+// // Achtung: Datei übernommen aus der Vorlage aus Github, muss noch angepasst oder ggf. auch gelöscht werden
 
-package com.nightshade.casino.game.model;
+// package com.nightshade.casino.game.model;
 
-import java.math.BigDecimal;
+// import java.math.BigDecimal;
 
-import com.nightshade.casino.game.model.components.CardRecord;
+// import com.nightshade.casino.game.model.components.CardRecord;
 
-import static com.nightshade.casino.game.model.GameStateModelTestHelper.hand;
-import static com.nightshade.casino.game.model.GameStateModelTestHelper.decimal;
+// import static com.nightshade.casino.game.model.GameStateModelTestHelper.hand;
+// import static com.nightshade.casino.game.model.GameStateModelTestHelper.decimal;
 
-class GameStateModelTestDataBuilder {
+// class GameStateModelTestDataBuilder {
 
-    private final Long VALID_PLAYER_ID = 1L;
-    private final Iterable<CardRecord> VALID_PLAYER_CARDS = hand("TH JH QH KH AH");
-    private final BigDecimal VALID_PLAYER_BET = decimal("10.00");
-    private final BigDecimal VALID_PAYOUT_MULTIPLIER = decimal("250");
+//     private final Long VALID_PLAYER_ID = 1L;
+//     private final Iterable<CardRecord> VALID_PLAYER_CARDS = hand("TH JH QH KH AH");
+//     private final BigDecimal VALID_PLAYER_BET = decimal("10.00");
+//     private final BigDecimal VALID_PAYOUT_MULTIPLIER = decimal("250");
 
-    private Long PlayerId = VALID_PLAYER_ID;
-    private Iterable<CardRecord> PlayerCards = VALID_PLAYER_CARDS;
-    private BigDecimal PlayerBet = VALID_PLAYER_BET;
-    private BigDecimal PayoutMultiplier = VALID_PAYOUT_MULTIPLIER;
+//     private Long PlayerId = VALID_PLAYER_ID;
+//     private Iterable<CardRecord> PlayerCards = VALID_PLAYER_CARDS;
+//     private BigDecimal PlayerBet = VALID_PLAYER_BET;
+//     private BigDecimal PayoutMultiplier = VALID_PAYOUT_MULTIPLIER;
 
-    GameStateModelTestDataBuilder withPlayerId(Long testPlayerId) {
+//     GameStateModelTestDataBuilder withPlayerId(Long testPlayerId) {
 
-        this.PlayerId = testPlayerId;
-        return this;
-    }
+//         this.PlayerId = testPlayerId;
+//         return this;
+//     }
 
-    GameStateModelTestDataBuilder withPlayerCards(Iterable<CardRecord> testPlayerCards) {
+//     GameStateModelTestDataBuilder withPlayerCards(Iterable<CardRecord> testPlayerCards) {
 
-        this.PlayerCards = testPlayerCards;
-        return this;
-    }
+//         this.PlayerCards = testPlayerCards;
+//         return this;
+//     }
 
-    GameStateModelTestDataBuilder withPlayerBet(BigDecimal testPlayerBet) {
+//     GameStateModelTestDataBuilder withPlayerBet(BigDecimal testPlayerBet) {
 
-        this.PlayerBet = testPlayerBet;
-        return this;
-    }
+//         this.PlayerBet = testPlayerBet;
+//         return this;
+//     }
 
-    GameStateModelTestDataBuilder withPayoutMultiplier(BigDecimal testPayoutMultiplier) {
+//     GameStateModelTestDataBuilder withPayoutMultiplier(BigDecimal testPayoutMultiplier) {
 
-        this.PayoutMultiplier = testPayoutMultiplier;
-        return this;
-    }
+//         this.PayoutMultiplier = testPayoutMultiplier;
+//         return this;
+//     }
 
-    GameStateModelTestData build() {
+//     GameStateModelTestData build() {
 
-        return new GameStateModelTestData(
-            PlayerId,
-            PlayerCards,
-            PlayerBet,
-            PayoutMultiplier
-        );
-    }
-}
+//         return new GameStateModelTestData(
+//             PlayerId,
+//             PlayerCards,
+//             PlayerBet,
+//             PayoutMultiplier
+//         );
+//     }
+// }

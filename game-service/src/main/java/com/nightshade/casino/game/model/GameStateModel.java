@@ -28,7 +28,7 @@ public class GameStateModel implements IGameStateModel {
 
     private static final int SLOTS_SIZE = 9;
     private static final int BET_SCALE = 2;
-    private static final int MULTIPLIER_SCALE = 1;
+    private static final int MULTIPLIER_SCALE = 4;
     private static final int PAYOUT_SCALE = 2;
 
     @Id
