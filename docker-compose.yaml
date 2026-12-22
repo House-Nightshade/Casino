@@ -17,8 +17,6 @@ services:
     depends_on:
       banking-db:
         condition: service_healthy
-      mock-user:
-        condition: service_healthy
 
     # Configure Spring Boot and its external connections
     environment:
@@ -27,8 +25,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: banking
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: "true"
-      USER_SERVICE_URL: http://mock-user:8080
-  
   # ---------- Spring Boot Application Game-Service ----------
   game-app:
     # Build the application image using the local Dockerfile
