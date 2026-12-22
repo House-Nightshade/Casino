@@ -1,21 +1,23 @@
 # ---------- Build ----------
 FROM eclipse-temurin:25-jdk AS build
 
-WORKDIR /app
+WORKDIR /workspace
 
 # Copy the Maven Wrapper and project configuration
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
 
+COPY banking-service/pom.xml banking-service/pom.xml
+
 # Normalize line endings and make the Maven Wrapper executable
 RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
 # Cache dependencies separately from source code
-RUN ./mvnw dependency:go-offline -B
+RUN ./mvnw -f banking-service/pom.xml -B dependency:go-offline
 
 # Copy source code and build inside Docker
-COPY banking-service/src/ src/
-RUN ./mvnw clean package -B -DskipTests
+COPY banking-service/src/ banking-service/src/
+RUN ./mvnw -f banking-service/pom.xml -B clean package
 
 # ---------- Runtime ----------
 FROM eclipse-temurin:25-jre
@@ -23,7 +25,7 @@ FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 # Copy only the compiled application
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /workspace/banking-service/target/*.jar app.jar
 
 # Expose the REST API
 EXPOSE 8080

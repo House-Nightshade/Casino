@@ -19,6 +19,23 @@ Wir schicken über Swagger einen Einsatz an den Slots-Service und erhalten die g
 
 ## Installations- und Build-Anleitung
 
+## IntelliJ IDEA Setup
+
+1. Öffnet den Projektordner `Casino` in IntelliJ.
+2. Importiert die `pom.xml` im Hauptverzeichnis als Maven-Projekt.
+3. Wählt unter **File → Project Structure → Project** Java 25 als SDK und Language Level.
+4. Wählt unter den Maven-Einstellungen **Bundled (Maven 3)** und synchronisiert das Projekt.
+5. Markiert die folgenden Ordner per Rechtsklick → **Mark Directory as**:
+
+| Ordner | Markierung |
+|---|---|
+| `banking-service/src/main/java` | Sources Root |
+| `game-service/src/main/java` | Sources Root |
+| `banking-service/src/test/java` | Test Sources Root |
+| `game-service/src/test/java` | Test Sources Root |
+
+Diese Einstellungen sind lokal. Beide Services werden über Docker unabhängig gebaut und gestartet.
+
 ## Autorenangaben
 
 ## Lizenz
